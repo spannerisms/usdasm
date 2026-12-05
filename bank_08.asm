@@ -190,13 +190,13 @@ AncillaAdd_FireRodShot:
 |0880BB| BPL .free_slot
 
 |0880BD| LDA.b $00
-|0880BF| CMP.b #$01
-|0880C1| BEQ .no_RefundMagic
+|0880BF| CMP.b #$01 ; ANCILLA 01
+|0880C1| BEQ .no_refund
 
 |0880C3| LDX.b #$00
 |0880C5| JSL RefundMagic
 
-.no_RefundMagic
+.no_refund
 |0880C9| BRL .exit_a
 
 ;---------------------------------------------------------------------------------------------------
@@ -24335,8 +24335,8 @@ Ancilla_GetRadialProjection:
 
 |08FAF3| LDA.w RDMPYL
 |08FAF6| ASL A
-|08FAF7| LDA.w RDMPYH
 
+|08FAF7| LDA.w RDMPYH
 |08FAFA| ADC.b #$00
 |08FAFC| STA.b $00
 |08FAFE| STZ.b $01
@@ -24355,8 +24355,8 @@ Ancilla_GetRadialProjection:
 
 |08FB14| LDA.w RDMPYL
 |08FB17| ASL A
-|08FB18| LDA.w RDMPYH
 
+|08FB18| LDA.w RDMPYH
 |08FB1B| ADC.b #$00
 |08FB1D| STA.b $04
 |08FB1F| STZ.b $05

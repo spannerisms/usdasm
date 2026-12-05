@@ -23,7 +23,7 @@ Intro_SetupScreen:
 |02801B| LDA.b #$14
 |02801D| STA.w $0AAA
 
-|028020| JSL LoadChrHalfSlot
+|028020| JSL SwapSpriteSheet1
 
 |028024| STZ.w $0AAA
 
@@ -1392,7 +1392,7 @@ Module07_Underworld:
 
 ;---------------------------------------------------------------------------------------------------
 
-|0287BA| JSL LoadChrHalfSlot
+|0287BA| JSL SwapSpriteSheet1
 |0287BE| JSR HandleUnderworldCamera
 
 |0287C1| LDA.b $11
@@ -2806,7 +2806,7 @@ Module07_07_10_LandLinkFromFalling:
 |028EF0| LDA.b #$01
 |028EF2| STA.w $0AAA
 
-|028EF5| JSL LoadChrHalfSlot
+|028EF5| JSL SwapSpriteSheet1
 
 .exit
 |028EF9| RTS
@@ -2820,7 +2820,7 @@ Module07_07_11_CacheRoomAndSetMusic:
 
 |028F01| JSR ResetThenCacheRoomEntryProperties
 |028F04| JSR SetBossOrSancMusicUponEntry
-|028F07| JSL LoadChrHalfSlot
+|028F07| JSL SwapSpriteSheet1
 
 .exit
 |028F0B| RTS
@@ -5997,15 +5997,15 @@ Module16_04_FadeAndEnd:
 pool Module18_GanonEmerges
 
 .submodules
-|029ECA| dw Module18_00 ; 0x00
-|029ECC| dw Module18_01 ; 0x01
-|029ECE| dw Module18_02 ; 0x02
-|029ED0| dw Module18_03 ; 0x03
-|029ED2| dw Module18_04 ; 0x04
-|029ED4| dw Module18_05 ; 0x05
-|029ED6| dw EXIT_029FC0 ; 0x06
-|029ED8| dw Module18_07 ; 0x07
-|029EDA| dw Module18_08 ; 0x08
+|029ECA| dw Module18_00_CallDuck           ; 0x00
+|029ECC| dw Module18_01_InterceptExit      ; 0x01
+|029ECE| dw Module18_02_FadeOut            ; 0x02
+|029ED0| dw Module18_03_InitializePyramid  ; 0x03
+|029ED2| dw Module18_04_LoadOverworld      ; 0x04
+|029ED4| dw Module18_05_InitializeBat      ; 0x05
+|029ED6| dw EXIT_029FC0                    ; 0x06
+|029ED8| dw Module18_07_WaitForBat         ; 0x07
+|029EDA| dw Module18_08_Landing            ; 0x08
 
 endpool
 
@@ -6080,7 +6080,7 @@ Module18_GanonEmerges:
 
 ;===================================================================================================
 
-Module18_00:
+Module18_00_CallDuck:
 |029F2F| JSL HandleRoomLayerEffect
 |029F33| JSL CallForDuckIndoors
 |029F37| JSL SaveDungeonKeys
@@ -6092,7 +6092,7 @@ Module18_00:
 
 ;===================================================================================================
 
-Module18_01:
+Module18_01_InterceptExit:
 |029F42| JSL HandleRoomLayerEffect
 
 |029F46| LDA.b $11
@@ -6116,7 +6116,7 @@ Module18_01:
 
 ;===================================================================================================
 
-Module18_02:
+Module18_02_FadeOut:
 |029F5E| JSL HandleRoomLayerEffect
 
 |029F62| DEC.b $13
@@ -6136,7 +6136,7 @@ Module18_02:
 
 ;===================================================================================================
 
-Module18_03:
+Module18_03_InitializePyramid:
 |029F76| LDA.b #$08
 |029F78| STA.w $1AF0
 |029F7B| STZ.w $1AF1
@@ -6152,7 +6152,7 @@ Module18_03:
 
 ;===================================================================================================
 
-Module18_04:
+Module18_04_LoadOverworld:
 |029F8B| JSL Overworld_LoadOverlayAndMap
 
 |029F8F| LDA.b #$00
@@ -6162,7 +6162,7 @@ Module18_04:
 
 ;===================================================================================================
 
-Module18_05:
+Module18_05_InitializeBat:
 |029F94| INC.b $13
 
 |029F96| LDA.b $13
@@ -6199,7 +6199,7 @@ Module18_05:
 
 ;===================================================================================================
 
-Module18_07:
+Module18_07_WaitForBat:
 |029FC1| DEC.b $B0
 |029FC3| BNE EXIT_029FC0
 
@@ -6209,7 +6209,7 @@ Module18_07:
 
 ;===================================================================================================
 
-Module18_08:
+Module18_08_Landing:
 |029FC9| JSL SpawnLandingDuck
 
 |029FCD| RTS
@@ -7407,7 +7407,7 @@ Module09_00_PlayerControl:
 
 |02A5CA| SEP #$20
 
-|02A5CC| JSL LoadChrHalfSlot
+|02A5CC| JSL SwapSpriteSheet1
 |02A5D0| JSR Overworld_OperateCameraScroll
 
 |02A5D3| LDA.b $10
@@ -18146,7 +18146,7 @@ LoadOverworldFromSpecialOverworld:
 
 |02EAD3| SEP #$30
 
-|02EAD5| JSL ResetSwimmingState
+|02EAD5| JSL HaltAcceleration
 |02EAD9| JSR LoadGraphicsAndScreenSize
 
 |02EADC| LDA.b #$E4

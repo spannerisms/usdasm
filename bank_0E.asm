@@ -2,10 +2,7 @@ org $0E8000
 
 ;===================================================================================================
 
-TheFont:
-|0E8000| incbin "bin/gfx/font.2bpp"
-
-^.size
+|0E8000| incbin [TheFont] "bin/gfx/font.2bpp"
 
 ;===================================================================================================
 
@@ -3444,7 +3441,7 @@ Epilogue_SpriteDraw_Grove:
 
 .delay_quaver
 |0EAAB8| LDA.w $0DD0,X
-|0EAABB| BEQ .eigth_rest
+|0EAABB| BEQ .eighth_rest
 
 |0EAABD| LDA.b #$F8
 |0EAABF| STA.w $0D40,X
@@ -3481,7 +3478,7 @@ Epilogue_SpriteDraw_Grove:
 
 ;---------------------------------------------------------------------------------------------------
 
-.eigth_rest
+.eighth_rest
 |0EAAEA| INX
 |0EAAEB| CPX.b #$05
 |0EAAED| BCC .next_quaver
@@ -11563,7 +11560,7 @@ TRPegLocations:
 HandlePegPuzzles:
 |0EDD67| LDA.b $8A
 |0EDD69| CMP.w #$0007 ; OW 07
-|0EDD6C| BNE HandleStakeField
+|0EDD6C| BNE HandleStakeGarden
 
 |0EDD6E| LDA.l $7EF287
 |0EDD72| AND.w #$0020
@@ -11624,7 +11621,7 @@ HandlePegPuzzles:
 
 ;===================================================================================================
 
-HandleStakeField:
+HandleStakeGarden:
 |0EDDC4| CMP.w #$0062 ; OW 62
 |0EDDC7| BNE .exit
 

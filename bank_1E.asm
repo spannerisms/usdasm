@@ -123,7 +123,7 @@ HelmasaurKing_Main:
 |1E809C| STA.w $0B6B,X
 
 .continue
-|1E809F| JSR SpriteDraw_KingHelmasaur
+|1E809F| JSR SpriteDraw_HelmasaurKing
 
 |1E80A2| LDA.w $0DD0,X
 |1E80A5| CMP.b #$06
@@ -166,11 +166,11 @@ HelmasaurKing_Main:
 |1E80D5| STZ.b $00
 
 |1E80D7| LDA.w $0B0D,Y
-|1E80DA| BPL .positive_a
+|1E80DA| BPL .positive_x
 
 |1E80DC| DEC.b $00
 
-.positive_a
+.positive_x
 |1E80DE| CLC
 |1E80DF| ADC.w $0D10,X
 |1E80E2| STA.w $0FD8
@@ -182,11 +182,11 @@ HelmasaurKing_Main:
 |1E80ED| STZ.b $00
 
 |1E80EF| LDA.w $0B1D,Y
-|1E80F2| BPL .positive_b
+|1E80F2| BPL .positive_y
 
 |1E80F4| DEC.b $00
 
-.positive_b
+.positive_y
 |1E80F6| CLC
 |1E80F7| ADC.w $0D00,X
 |1E80FA| STA.w $0FDA
@@ -469,7 +469,7 @@ HelmasaurKing_MaybeAttack:
 
 |1E8262| JSL GetRandomNumber
 |1E8266| AND.b #$01
-|1E8268| BEQ .no_sfx
+|1E8268| BEQ .no_fireball
 
 |1E826A| LDA.b #$7F
 |1E826C| STA.w $0E10,X
@@ -479,7 +479,7 @@ HelmasaurKing_MaybeAttack:
 
 |1E8275| RTS
 
-.no_sfx
+.no_fireball
 |1E8276| LDA.b #$A0
 |1E8278| STA.w $0E00,X
 
@@ -941,7 +941,7 @@ HelmasaurKing_SpitFireball:
 
 ;===================================================================================================
 
-SpriteDraw_KingHelmasaur:
+SpriteDraw_HelmasaurKing:
 |1E853B| REP #$20
 
 |1E853D| LDA.w #$089C
@@ -954,18 +954,18 @@ SpriteDraw_KingHelmasaur:
 
 |1E8549| JSR GetScreenCoordinates_bank1E
 
-|1E854C| JSR KingHelmasaur_OperateTail
-|1E854F| JSR SpriteDraw_KingHelmasaur_Eyes
-|1E8552| JSR KingHelmasaurMask
-|1E8555| JSR SpriteDraw_KingHelmasaur_Body
-|1E8558| JSR SpriteDraw_KingHelmasaur_Legs
-|1E855B| JSR SpriteDraw_KingHelmasaur_Mouth
+|1E854C| JSR HelmasaurKing_OperateTail
+|1E854F| JSR SpriteDraw_HelmasaurKing_Eyes
+|1E8552| JSR HelmasaurKingMask
+|1E8555| JSR SpriteDraw_HelmasaurKing_Body
+|1E8558| JSR SpriteDraw_HelmasaurKing_Legs
+|1E855B| JSR SpriteDraw_HelmasaurKing_Mouth
 
 |1E855E| RTS
 
 ;===================================================================================================
 
-pool SpriteDraw_KingHelmasaur_Eyes
+pool SpriteDraw_HelmasaurKing_Eyes
 
 .offset_x
 |1E855F| db  -3,  11
@@ -980,7 +980,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_KingHelmasaur_Eyes:
+SpriteDraw_HelmasaurKing_Eyes:
 |1E856B| REP #$20
 
 |1E856D| LDA.b $90
@@ -1062,7 +1062,7 @@ SpriteDraw_KingHelmasaur_Eyes:
 
 ;===================================================================================================
 
-pool KingHelmasaurMask
+pool HelmasaurKingMask
 
 .oam_groups
 |1E85C6| dw -16,  -5 : db $AE, $0D, $00, $02
@@ -1096,7 +1096,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-KingHelmasaurMask:
+HelmasaurKingMask:
 |1E8686| LDA.b #$00
 |1E8688| XBA
 |1E8689| LDA.w $0DB0,X
@@ -1164,7 +1164,7 @@ KingHelmasaurMask:
 |1E86D9| ORA.w $0C22,Y
 |1E86DC| BEQ .to_next
 
-|1E86DE| JSR KingHelmasaur_CheckBombDamage
+|1E86DE| JSR HelmasaurKing_CheckBombDamage
 
 .to_next
 |1E86E1| DEY
@@ -1174,7 +1174,7 @@ KingHelmasaurMask:
 
 ;===================================================================================================
 
-KingHelmasaur_CheckBombDamage:
+HelmasaurKing_CheckBombDamage:
 |1E86E5| JSL SetupSpriteHitbox_long
 
 |1E86E9| LDA.w $0C04,Y
@@ -1240,7 +1240,7 @@ KingHelmasaur_CheckBombDamage:
 
 ;===================================================================================================
 
-pool SpriteDraw_KingHelmasaur_Body
+pool SpriteDraw_HelmasaurKing_Body
 
 .oam_groups
 |1E874D| dw -24, -32 : db $80, $0B, $00, $02
@@ -1267,7 +1267,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_KingHelmasaur_Body:
+SpriteDraw_HelmasaurKing_Body:
 |1E87E5| REP #$20
 
 |1E87E7| LDA.w #.oam_groups
@@ -1286,7 +1286,7 @@ TabulatedSpriteDraw_bank1E:
 
 ;===================================================================================================
 
-pool SpriteDraw_KingHelmasaur_Legs
+pool SpriteDraw_HelmasaurKing_Legs
 
 .offset_x
 |1E87F5| db -28, -28,  28,  28
@@ -1304,7 +1304,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_KingHelmasaur_Legs:
+SpriteDraw_HelmasaurKing_Legs:
 |1E8805| REP #$20
 
 |1E8807| LDA.b $90
@@ -1421,7 +1421,7 @@ SpriteDraw_KingHelmasaur_Legs:
 
 ;===================================================================================================
 
-pool SpriteDraw_KingHelmasaur_Mouth
+pool SpriteDraw_HelmasaurKing_Mouth
 
 .offset_y
 |1E889C| db  1,  2,  3,  4,  5,  6,  7,  8
@@ -1433,7 +1433,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_KingHelmasaur_Mouth:
+SpriteDraw_HelmasaurKing_Mouth:
 |1E88BC| LDA.w $0E10,X
 |1E88BF| BEQ .exit
 
@@ -1476,7 +1476,7 @@ SpriteDraw_KingHelmasaur_Mouth:
 
 ;===================================================================================================
 
-pool KingHelmasaur_OperateTail
+pool HelmasaurKing_OperateTail
 
 .multiplier_a
 |1E88F0| db $FF, $F0, $E0, $D0, $C0, $B0, $A0, $90
@@ -1494,7 +1494,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-KingHelmasaur_OperateTail:
+HelmasaurKing_OperateTail:
 |1E8920| STZ.w $0FB5
 
 .next_segment
@@ -2408,11 +2408,11 @@ ZirroBomb_Exploding:
 
 |1E8E1B| LDA.b $1A
 |1E8E1D| AND.b #$03
-|1E8E1F| BNE .frame_rule
+|1E8E1F| BNE .allow_tick
 
 |1E8E21| INC.w $0DF0,X
 
-.frame_rule
+.allow_tick
 |1E8E24| JSL CheckDamageToLink_long
 
 |1E8E28| RTS
@@ -3164,7 +3164,7 @@ StalfosZazak_Walk:
 
 ;===================================================================================================
 
-SharedDirections_Nice:
+SharedDirections:
 |1E9254| db $02, $03, $02, $03, $00, $01, $00, $01
 
 ;===================================================================================================
@@ -3211,7 +3211,7 @@ StalfosZazak_Wait:
 |1E9299| ROL A
 |1E929A| TAY
 
-|1E929B| LDA.w SharedDirections_Nice,Y
+|1E929B| LDA.w SharedDirections,Y
 |1E929E| STA.w $0EB0,X
 
 |1E92A1| STZ.w $0D80,X
@@ -4561,7 +4561,7 @@ SpriteDraw_HauntedGroveOstrich:
 |1E9A61| JSR TabulatedSpriteDraw_bank1E
 
 |1E9A64| LDA.b #$12
-|1E9A66| JSL DrawSpriteShadow_custom_long
+|1E9A66| JSL DrawSpriteShadow_custom_height_long
 
 |1E9A6A| RTS
 
@@ -4996,10 +4996,10 @@ Babasu_Hidden:
 
 pool Babasu_Telegraph
 
-.anim
+.anim_offset
 |1E9C9D| db $05, $04, $03, $02, $01, $00
 
-.anim_offset
+.anim_step
 |1E9CA3| db $06, $06, $00, $00
 
 .speed_x ; bleeds into next
@@ -5044,11 +5044,11 @@ Babasu_Telegraph:
 |1E9CD2| LSR A
 |1E9CD3| TAY
 
-|1E9CD4| LDA.w .anim,Y
+|1E9CD4| LDA.w .anim_offset,Y
 |1E9CD7| LDY.w $0DE0,X
 
 |1E9CDA| CLC
-|1E9CDB| ADC.w .anim_offset,Y
+|1E9CDB| ADC.w .anim_step,Y
 |1E9CDE| STA.w $0DC0,X
 
 |1E9CE1| RTS
@@ -6563,7 +6563,7 @@ LaserEye_TangoLocked:
 LaserEye_FireBeam:
 |1EA5D8| LDA.b #$95 ; SPRITE 95
 |1EA5DA| JSL SpawnSpriteDynamically
-|1EA5DE| BMI .no_space
+|1EA5DE| BMI .out_of_ammo
 
 |1EA5E0| PHX
 
@@ -6625,7 +6625,7 @@ LaserEye_FireBeam:
 |1EA641| LDA.b #$19 ; SFX3.19
 |1EA643| JSL QueueSpriteSFX3WithPan
 
-.no_space
+.out_of_ammo
 |1EA647| RTS
 
 ;===================================================================================================
@@ -6964,7 +6964,7 @@ Pirogusu_Active:
 |1EA87B| ROL A
 |1EA87C| TAY
 
-|1EA87D| LDA.w SharedDirections_Nice,Y
+|1EA87D| LDA.w SharedDirections,Y
 |1EA880| STA.w $0DE0,X
 
 .no_collision
@@ -7184,7 +7184,7 @@ Sprite_93_Bumper:
 
 |1EA9C4| PHX
 
-|1EA9C5| JSL ResetSwimmingState
+|1EA9C5| JSL HaltAcceleration
 
 |1EA9C9| PLX
 
@@ -7578,7 +7578,7 @@ StalfosKnight_HopAround:
 |1EABF6| JSR CheckDamageToAndFromLink_bank1E
 
 |1EABF9| LDA.w $0E00,X
-|1EABFC| BEQ .still_jumping
+|1EABFC| BEQ .delay_jump
 
 |1EABFE| DEC A
 |1EABFF| BNE .dont_change_direction
@@ -7601,7 +7601,7 @@ StalfosKnight_HopAround:
 
 ;---------------------------------------------------------------------------------------------------
 
-.still_jumping
+.delay_jump
 |1EAC1B| JSR MoveSpriteXYZ_bank1E
 |1EAC1E| JSR CheckSpriteTileCollision_bank1E
 
@@ -7858,7 +7858,7 @@ SpriteDraw_StalfosKnight:
 |1EAE3D| SEP #$20
 
 |1EAE3F| LDA.b #$12
-|1EAE41| JSL DrawSpriteShadow_custom_long
+|1EAE41| JSL DrawSpriteShadow_custom_height_long
 
 |1EAE45| RTS
 
@@ -8643,6 +8643,9 @@ Sprite_8E_Terrorpin:
 |1EB292| dw Terrorpin_RightsideUp
 |1EB294| dw Terrorpin_UpsideDown
 
+;===================================================================================================
+
+UNREACHABLE_1EB296:
 |1EB296| RTS
 
 ;===================================================================================================
@@ -8897,11 +8900,11 @@ Terrorpin_CheckForHammer:
 |1EB3F6| CMP.b #$01
 
 |1EB3F8| LDA.b #$FF
-|1EB3FA| BCS .nonzerodao
+|1EB3FA| BCS .flipping_upsidedown
 
 |1EB3FC| LDA.b #$40
 
-.nonzerodao
+.flipping_upsidedown
 |1EB3FE| STA.w $0F10,X
 
 .nohit
@@ -9394,7 +9397,7 @@ pool ControlArrghi
 |1EB6A8| db $14, $14, $14, $14, $14, $14, $14, $14
 |1EB6B0| db $0C, $0C, $0C, $0C, $0C
 
-.some_offset
+.drift_offset
 |1EB6B5| db $00, $FF, $FE, $FD, $FC, $FB, $FA, $FA, $FB, $FC, $FD, $FE, $FF
 |1EB6C2| db $00, $FF, $FE, $FD, $FC, $FB, $FA, $FA, $FB, $FC, $FD, $FE, $FF
 |1EB6CF| db $00, $FF, $FE, $FD, $FC, $FB, $FA, $FA, $FB, $FC, $FD, $FE, $FF
@@ -9479,7 +9482,7 @@ ControlArrghi:
 
 |1EB752| LDA.b $0F
 |1EB754| CLC
-|1EB755| ADC.w .some_offset,Y
+|1EB755| ADC.w .drift_offset,Y
 |1EB758| STA.b $0F
 
 |1EB75A| LDA.w $0DA0,X
@@ -9489,7 +9492,7 @@ ControlArrghi:
 
 |1EB761| LDA.b $0E
 |1EB763| CLC
-|1EB764| ADC.w .some_offset,Y
+|1EB764| ADC.w .drift_offset,Y
 |1EB767| STA.b $0E
 
 |1EB769| PHX
@@ -10753,14 +10756,14 @@ Mothula:
 
 |1EBEC9| LDA.w $0D80,X
 |1EBECC| JSL JumpTableLocal
-|1EBED0| dw Modula_Dormant
-|1EBED2| dw Modula_WakeUp
-|1EBED4| dw Modula_ActLikeAMoth
-|1EBED6| dw Modula_FireBeams
+|1EBED0| dw Mothula_Dormant
+|1EBED2| dw Mothula_WakeUp
+|1EBED4| dw Mothula_ActLikeAMoth
+|1EBED6| dw Mothula_FireBeams
 
 ;===================================================================================================
 
-Modula_Dormant:
+Mothula_Dormant:
 |1EBED8| LDA.w $0DF0,X
 |1EBEDB| BNE .exit
 
@@ -10771,7 +10774,7 @@ Modula_Dormant:
 
 ;===================================================================================================
 
-Modula_WakeUp:
+Mothula_WakeUp:
 |1EBEE1| LDA.b #$08
 |1EBEE3| STA.w $0F80,X
 
@@ -10800,7 +10803,7 @@ Modula_WakeUp:
 
 ;===================================================================================================
 
-pool Modula_ActLikeAMoth
+pool Mothula_ActLikeAMoth
 
 .speed_z
 |1EBF07| db   1,  -1
@@ -10815,7 +10818,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-Modula_ActLikeAMoth:
+Mothula_ActLikeAMoth:
 |1EBF13| LDA.w $0ED0,X
 |1EBF16| BNE .dont_shoot
 
@@ -10942,7 +10945,7 @@ Mothula_FlapWings:
 
 ;===================================================================================================
 
-Modula_FireBeams:
+Mothula_FireBeams:
 |1EBFB9| JSR CheckDamageToAndFromLink_bank1E
 
 |1EBFBC| LDA.w $0DF0,X
@@ -12614,7 +12617,7 @@ SpriteDraw_Eyegore:
 |1ECAEB| BNE .exit
 
 |1ECAED| LDA.b #$0E
-|1ECAEF| JSL DrawSpriteShadow_custom_long
+|1ECAEF| JSL DrawSpriteShadow_custom_height_long
 
 .exit
 |1ECAF3| RTS
@@ -13578,11 +13581,11 @@ SpriteDraw_BigSpike:
 
 pool Firebar
 
-.offset_low
+.rotation_low
 |1ED012| db -2,  2
 |1ED014| db -1,  1
 
-.offset_high
+.rotation_high
 |1ED016| db -1,  0
 |1ED018| db -1,  0
 
@@ -13612,11 +13615,11 @@ Sprite_7F_Firebar_Counterclockwise:
 .not_ice_palace
 |1ED033| LDA.w $0D90,X
 |1ED036| CLC
-|1ED037| ADC.w Firebar.offset_low,Y
+|1ED037| ADC.w Firebar.rotation_low,Y
 |1ED03A| STA.w $0D90,X
 
 |1ED03D| LDA.w $0DA0,X
-|1ED040| ADC.w Firebar.offset_high,Y
+|1ED040| ADC.w Firebar.rotation_high,Y
 |1ED043| AND.b #$01
 |1ED045| STA.w $0DA0,X
 
@@ -14016,7 +14019,7 @@ Sprite_80_Firesnake:
 |1ED221| ROL A
 |1ED222| TAY
 
-|1ED223| LDA.w SharedDirections_Nice,Y
+|1ED223| LDA.w SharedDirections,Y
 |1ED226| STA.w $0DE0,X
 
 .no_tile_collision
@@ -15273,7 +15276,7 @@ SpriteDraw_Agahnim:
 |1ED9C9| BCS .no_shadow
 
 |1ED9CB| LDA.b #$12
-|1ED9CD| JSL DrawSpriteShadow_custom_long
+|1ED9CD| JSL DrawSpriteShadow_custom_height_long
 
 .no_shadow
 |1ED9D1| LDA.b $11
@@ -16141,13 +16144,13 @@ Bee_HandleInteractions:
 Sprite_B2_PlayerBee:
 |1EDE63| LDA.w $0D80,X
 |1EDE66| JSL JumpTableLocal
-|1EDE6A| dw GoldBee_Dormant
+|1EDE6A| dw GoodBee_Dormant
 |1EDE6C| dw PlayerBee_Main
 |1EDE6E| dw Bee_Captured
 
 ;===================================================================================================
 
-GoldBee_Dormant:
+GoodBee_Dormant:
 |1EDE70| LDA.w $0E90,X
 |1EDE73| BNE .exit
 
@@ -16160,14 +16163,14 @@ GoldBee_Dormant:
 |1EDE88| AND.b #$08
 |1EDE8A| BNE .exit
 
-|1EDE8C| JSR GoldBee_SpawnSelf
+|1EDE8C| JSR GoodBee_SpawnSelf
 
 .exit
 |1EDE8F| RTS
 
 ;===================================================================================================
 
-GoldBee_SpawnSelf:
+GoodBee_SpawnSelf:
 |1EDE90| LDA.b #$79 ; SPRITE 79
 |1EDE92| JSL SpawnSpriteDynamically
 |1EDE96| BMI .no_space
@@ -16210,8 +16213,9 @@ GoldBee_SpawnSelf:
 
 ;===================================================================================================
 
-PlayerBee_Useless:
-|1EDED0| db $0A, $14
+PlayerBee_AttackQuota:
+|1EDED0| db 10 ; normal bee
+|1EDED1| db 20 ; good bee
 
 ;===================================================================================================
 
@@ -16246,15 +16250,15 @@ PlayerBee_Main:
 
 |1EDEFF| LDY.w $0EB0,X
 
-|1EDF02| CMP.w PlayerBee_Useless,Y
-|1EDF05| BCC .what
+|1EDF02| CMP.w PlayerBee_AttackQuota,Y
+|1EDF05| BCC .stay_recruited
 
 |1EDF07| LDA.b #$40
 |1EDF09| STA.w $0CAA,X
 
 |1EDF0C| RTS
 
-.what
+.stay_recruited
 |1EDF0D| LDA.w $0F10,X
 |1EDF10| BNE .exit
 
@@ -16549,7 +16553,7 @@ MasterSwordPedestal:
 
 |1EE076| LDY.b #$01
 |1EE078| BIT.b $F4
-|1EE07A| BVS .not_pressing_y
+|1EE07A| BVS .pressing_y
 
 .not_holding_book
 |1EE07C| LDA.b $F6
@@ -16557,7 +16561,7 @@ MasterSwordPedestal:
 
 |1EE080| LDY.b #$00
 
-.not_pressing_y
+.pressing_y
 |1EE082| CPY.b #$01
 |1EE084| BNE .no_book_pose
 
@@ -16597,7 +16601,7 @@ DesertTablet:
 
 |1EE0B0| LDY.b #$01
 |1EE0B2| BIT.b $F4
-|1EE0B4| BVS .not_pressing_y
+|1EE0B4| BVS .pressing_y
 
 .not_holding_book
 |1EE0B6| LDA.b $F6
@@ -16605,7 +16609,7 @@ DesertTablet:
 
 |1EE0BA| LDY.b #$00
 
-.not_pressing_y
+.pressing_y
 |1EE0BC| CPY.b #$01
 |1EE0BE| BNE .no_book_pose
 
@@ -17685,7 +17689,8 @@ Kiki_RevertToSprite:
 |1EE679| RTL
 
 ;===================================================================================================
-
+; Not a typo
+;===================================================================================================
 Kiki_SpawnHandlerMonke:
 |1EE67A| PHA
 
@@ -20382,7 +20387,9 @@ Apple:
 Sprite_BC_Drunkard:
 |1EF603| JSL SpriteDraw_Drunkard
 |1EF607| JSR CheckIfActive_bank1E
+
 |1EF60A| JSL BehaveAsBarrier
+
 |1EF60E| JSL GetRandomNumber
 |1EF612| BNE .skip_timer
 
@@ -20489,18 +20496,23 @@ SomariaPlatform_LocatePath:
 
 ;===================================================================================================
 
-SomariaPlatformAndPipe:
+Sprite_ED_SomariaPlatform:
+Sprite_EF_UnusedSomariaPlatform:
+Sprite_F0_UnusedSomariaPlatform:
+Sprite_F1_UnusedSomariaPlatform:
 |1EF6A1| PHB
 |1EF6A2| PHK
 |1EF6A3| PLB
 
-|1EF6A4| JSR .main
+|1EF6A4| JSR Somaria_Main
 
 |1EF6A7| PLB
 
 |1EF6A8| RTL
 
-;---------------------------------------------------------------------------------------------------
+;===================================================================================================
+
+SomariaPlatformAndPipe:
 
 .speed_x
 |1EF6A9| db   0,   0, -16,  16
@@ -20524,9 +20536,10 @@ SomariaPlatformAndPipe:
 .drag_y_high
 |1EF6CC| db $FF, $00, $00, $00, $FF, $00, $FF, $00
 
-;---------------------------------------------------------------------------------------------------
 
-.main
+;===================================================================================================
+
+Somaria_Main:
 |1EF6D4| LDA.w $0DC0,X
 |1EF6D7| JSL JumpTableLocal
 |1EF6DB| dw SomariaPlatform_Spawn
@@ -20584,6 +20597,7 @@ SomariaPlatformAndPipe_Main:
 
 |1EF72C| LDA.b #$01
 |1EF72E| STA.w $0DB0,X
+
 |1EF731| JSL CancelDash_long
 
 |1EF735| LDA.b $5D

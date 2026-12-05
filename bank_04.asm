@@ -4569,11 +4569,11 @@ HammerLandmine:
 NRURURU:
 |04EA9D| LDA.b $F2
 |04EA9F| AND.b #$10
-|04EAA1| BNE .no_r_press
+|04EAA1| BNE .pressing_r
 
 |04EAA3| JMP.w DebugHandleNonBAGE
 
-.no_r_press
+.pressing_r
 |04EAA6| REP #$20
 
 |04EAA8| LDA.l $7003D9

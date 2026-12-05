@@ -2313,7 +2313,7 @@ FileSelect_UploadFancyBackground:
 |0CCE5B| LDY.w #$00DE
 
 .next
-|0CCE5E| LDA.w FancyBackgroundTileMap,Y
+|0CCE5E| LDA.w FancyBackgroundTilemap,Y
 |0CCE61| STA.w $1806,Y
 
 |0CCE64| INX
@@ -5506,7 +5506,7 @@ IntroLogoTilemap:
 
 ;===================================================================================================
 
-FancyBackgroundTileMap:
+FancyBackgroundTilemap:
 |0CE1C8| dw $4210, $2700 ; VRAM $2084 | 40 bytes | Horizontal
 |0CE1CC| dw $3589, $358A, $358B, $358C, $358B, $358C, $358B, $358C
 |0CE1DC| dw $358B, $358C, $358B, $358C, $358B, $358C, $358B, $358C

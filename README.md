@@ -8,7 +8,7 @@ Full disassembly of the US version of the game by kan/spannerisms.
 
 This disassembly compiles exactly to the US version. To assemble this code, use the included `alttp.futaba`. This requires the [Futaba assembler](https://github.com/spannerisms/Futaba/releases).
 
-This was built and converted from the [JP1.0 disassembly](https://github.com/spannerisms/jpdasm); however, minimal effort will be made to keep them in sync.
+This was built and converted from the [JP1.0 disassembly](https://github.com/spannerisms/jpdasm). Labels and data organization will be kept in sync, but no effort will be put into keeping comment parity. If you'd like more detailed annotations, please reference the Japanese disassembly.
 
 ## Binaries
 

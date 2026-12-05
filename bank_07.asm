@@ -265,7 +265,7 @@ LinkState_Default:
 |078153| STZ.w $0376
 |078156| STZ.b $48
 
-|078158| JSL ResetSwimmingState
+|078158| JSL HaltAcceleration
 
 |07815C| LDA.b $50
 |07815E| AND.b #$FE
@@ -469,7 +469,7 @@ LinkState_Default:
 |078266| STA.w $0334
 |078269| STA.w $0336
 
-|07826C| BRL HandleSwimMovement
+|07826C| BRL HandleAcceleratedMovement
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -762,7 +762,7 @@ LinkState_Bunny:
 |0783DC| STZ.w $02E1
 |0783DF| STZ.b $50
 
-|0783E1| JSL ResetSwimmingState
+|0783E1| JSL HaltAcceleration
 
 |0783E5| LDA.b #$02 ; LINKSTATE 02
 |0783E7| STA.b $5D
@@ -805,7 +805,7 @@ LinkState_Bunny:
 |07841B| STA.w $0334
 |07841E| STA.w $0336
 
-|078421| BRL HandleSwimMovement
+|078421| BRL HandleAcceleratedMovement
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -1686,7 +1686,7 @@ HandleLinkRecoilVelocity:
 |07883F| STZ.b $27
 
 .find_spot
-|078841| JSL FindArbitraryLandingSpot
+|078841| JSL FinalizeMovement
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -1983,7 +1983,7 @@ LinkState_HoppingSouthOW:
 |07898B| STA.b $00
 
 |07898D| JSR ApplyZSpeedChange
-|078990| JSL FindArbitraryLandingSpot
+|078990| JSL FinalizeMovement
 
 |078994| LDA.b $29
 |078996| BPL .adjust_velocity
@@ -2095,7 +2095,7 @@ LinkState_HandlingJump:
 |078A17| STA.b $00
 
 |078A19| JSR ApplyZSpeedChange
-|078A1C| JSL FindArbitraryLandingSpot
+|078A1C| JSL FinalizeMovement
 
 |078A20| LDA.b $29
 |078A22| BMI .negative_speed
@@ -2308,7 +2308,7 @@ FindTileToLandOnSouth:
 |078B1B| LDA.w $0026
 |078B1E| STA.w $0340
 
-|078B21| JSL ResetSwimmingState
+|078B21| JSL HaltAcceleration
 
 |078B25| STZ.w $0376
 |078B28| STZ.b $5E
@@ -2549,7 +2549,7 @@ FindVerticalHopTile:
 |078C49| LDA.w $0026
 |078C4C| STA.w $0340
 
-|078C4F| JSL ResetSwimmingState
+|078C4F| JSL HaltAcceleration
 
 |078C53| STZ.w $0376
 |078C56| STZ.b $5E
@@ -2858,7 +2858,7 @@ LinkState_HoppingDiagonallyUpOW:
 |078DCB| STA.b $00
 
 |078DCD| JSR HandleChangeInZVelocity.preset
-|078DD0| JSL FindArbitraryLandingSpot
+|078DD0| JSL FinalizeMovement
 
 |078DD4| LDA.b $24
 |078DD6| BPL .exit
@@ -3086,7 +3086,7 @@ FindLandingSpotDiagonallyDown:
 |078EDA| LDA.w $0026
 |078EDD| STA.w $0340
 
-|078EE0| JSL ResetSwimmingState
+|078EE0| JSL HaltAcceleration
 
 |078EE4| STZ.b $5E
 |078EE6| STZ.w $0376
@@ -3741,7 +3741,7 @@ RepelDash:
 ;---------------------------------------------------------------------------------------------------
 
 .continue
-|079200| JSL ResetSwimmingState
+|079200| JSL HaltAcceleration
 
 |079204| LDY.b #$01
 |079206| LDA.b #$1D ; ANCILLA 1D
@@ -4552,7 +4552,7 @@ HandleUnderworldLandingFromPit:
 |0795F8| LDA.b $26
 |0795FA| STA.w $0340
 
-|0795FD| JSL ResetSwimmingState
+|0795FD| JSL HaltAcceleration
 
 |079601| LDA.b #$01
 |079603| STA.b $EE
@@ -4598,7 +4598,7 @@ HandleUnderworldLandingFromPit:
 
 ;===================================================================================================
 
-LinkSwimming_anim_offset:
+SwimAnimationStep:
 |079635| db $02, $00, $01, $00
 
 ;===================================================================================================
@@ -4651,7 +4651,7 @@ LinkState_Swimming:
 |07966F| ORA.w $033D
 |079672| ORA.w $033E
 |079675| ORA.w $033F
-|079678| BNE .no_accel
+|079678| BNE .dont_reset
 
 |07967A| LDA.w $032B
 |07967D| CMP.b #$02
@@ -4690,7 +4690,7 @@ LinkState_Swimming:
 
 ;---------------------------------------------------------------------------------------------------
 
-.no_accel
+.dont_reset
 |0796A8| INC.b $2D
 
 |0796AA| LDA.b $2D
@@ -4706,20 +4706,20 @@ LinkState_Swimming:
 
 |0796B9| TAX
 
-|0796BA| LDA.w LinkSwimming_anim_offset,X
+|0796BA| LDA.w SwimAnimationStep,X
 |0796BD| STA.w $02CC
 
 ;---------------------------------------------------------------------------------------------------
 
 .continue
 |0796C0| LDA.w $034F
-|0796C3| BNE .not_stroking
+|0796C3| BNE .button_stroking
 
 |0796C5| LDA.w $033C
 |0796C8| ORA.w $033D
 |0796CB| ORA.w $033E
 |0796CE| ORA.w $033F
-|0796D1| BEQ HandleSwimMovement
+|0796D1| BEQ HandleAcceleratedMovement
 
 |0796D3| LDA.b $F6
 |0796D5| AND.b #$80
@@ -4728,7 +4728,7 @@ LinkState_Swimming:
 |0796D9| LDA.b $F4
 |0796DB| ORA.b $00
 |0796DD| AND.b #$C0
-|0796DF| BEQ HandleSwimMovement
+|0796DF| BEQ HandleAcceleratedMovement
 
 |0796E1| STA.w $034F
 
@@ -4745,9 +4745,9 @@ LinkState_Swimming:
 
 ;---------------------------------------------------------------------------------------------------
 
-.not_stroking
+.button_stroking
 |0796F6| DEC.w $02CB
-|0796F9| BPL HandleSwimMovement
+|0796F9| BPL HandleAcceleratedMovement
 
 |0796FB| LDA.b #$07
 |0796FD| STA.w $02CB
@@ -4756,7 +4756,7 @@ LinkState_Swimming:
 
 |079703| LDA.w $032A
 |079706| CMP.b #$05
-|079708| BNE HandleSwimMovement
+|079708| BNE HandleAcceleratedMovement
 
 |07970A| STZ.w $032A
 
@@ -4766,7 +4766,7 @@ LinkState_Swimming:
 
 ;===================================================================================================
 
-HandleSwimMovement:
+HandleAcceleratedMovement:
 |079715| LDA.b $49
 |079717| AND.b #$0F
 |079719| BNE .did_movement
@@ -4778,7 +4778,7 @@ HandleSwimMovement:
 |079721| STZ.b $30
 |079723| STZ.b $31
 
-|079725| JSR FlagMaxAccels
+|079725| JSR FlagIceAcceleration
 
 |079728| LDA.w $034A
 |07972B| BEQ .check_if_swimming
@@ -4800,7 +4800,7 @@ HandleSwimMovement:
 
 |079745| STZ.b $48
 
-|079747| JSL ResetSwimmingState
+|079747| JSL HaltAcceleration
 
 |07974B| BRA .finish_up
 
@@ -4849,7 +4849,7 @@ HandleSwimMovement:
 
 ;===================================================================================================
 
-FlagMaxAccels:
+FlagIceAcceleration:
 |079785| REP #$20
 
 |079787| LDA.w $034A
@@ -5007,7 +5007,7 @@ SetMomentum:
 
 ;===================================================================================================
 
-ResetSwimmingState:
+HaltAcceleration:
 |07983A| PHB
 |07983B| PHK
 |07983C| PLB
@@ -5029,7 +5029,7 @@ ResetStateAfterDamagingPit:
 |07984C| PHK
 |07984D| PLB
 
-|07984E| JSL ResetSwimmingState
+|07984E| JSL HaltAcceleration
 
 |079852| LDY.b #$00 ; LINKSTATE 00
 
@@ -8016,7 +8016,7 @@ LinkState_UsingQuake:
 |07A6F8| STA.b $4D
 
 |07A6FA| JSR HandleChangeInZVelocity.preset
-|07A6FD| JSL FindArbitraryLandingSpot
+|07A6FD| JSL FinalizeMovement
 
 |07A701| LDA.b $29
 |07A703| STA.w $0362
@@ -8649,7 +8649,7 @@ LinkState_CrossingWorlds:
 |07AA17| LDA.b $26
 |07AA19| STA.w $0340
 
-|07AA1C| JSL ResetSwimmingState
+|07AA1C| JSL HaltAcceleration
 
 |07AA20| LDA.b #$04 ; LINKSTATE 04
 |07AA22| STA.b $5D
@@ -9100,14 +9100,14 @@ LinkState_Hookshotting:
 
 .positive_y
 |07AC3C| CMP.w #$0002
-|07AC3F| BCC .not_limited_y
+|07AC3F| BCC .no_movement_y
 
 |07AC41| LDA.b $27
 |07AC43| AND.w #$FF00
 |07AC46| ORA.b $08
 |07AC48| STA.b $27
 
-.not_limited_y
+.no_movement_y
 |07AC4A| LDA.b $02
 |07AC4C| CLC
 |07AC4D| ADC.b $06
@@ -9120,14 +9120,14 @@ LinkState_Hookshotting:
 
 .positive_x
 |07AC58| CMP.w #$0002
-|07AC5B| BCC .not_limited_x
+|07AC5B| BCC .no_movement_x
 
 |07AC5D| LDA.b $28
 |07AC5F| AND.w #$FF00
 |07AC62| ORA.b $0A
 |07AC64| STA.b $28
 
-.not_limited_x
+.no_movement_x
 |07AC66| SEP #$20
 
 |07AC68| LDA.b $27
@@ -9218,7 +9218,7 @@ DeleteHookshot:
 |07ACE3| LDA.b $26
 |07ACE5| STA.w $0340
 
-|07ACE8| JSL ResetSwimmingState
+|07ACE8| JSL HaltAcceleration
 
 |07ACEC| LDA.b #$15 ; ANCILLA 15
 |07ACEE| LDY.b #$00
@@ -9298,7 +9298,7 @@ DeleteHookshot:
 ;===================================================================================================
 
 DragLinkWithHookshot:
-|07AD49| JSL FindArbitraryLandingSpot
+|07AD49| JSL FinalizeMovement
 
 |07AD4D| LDY.b #$05
 |07AD4F| JSR TileDetect_MainHandler
@@ -10868,7 +10868,7 @@ LinkState_TreePull:
 ;---------------------------------------------------------------------------------------------------
 
 .finish_up
-|07B4E7| JSL FindArbitraryLandingSpot
+|07B4E7| JSL FinalizeMovement
 
 .no_new_direction_press
 |07B4EB| JSR HandleLinkCardinalCollision
@@ -12421,7 +12421,7 @@ CheckForWaterTiles_Vertical:
 
 |07BC38| STZ.b $5E
 
-|07BC3A| JSL ResetSwimmingState
+|07BC3A| JSL HaltAcceleration
 
 |07BC3E| LDA.b #$20 ; SFX2.20
 |07BC40| JSR PlayLinkSFX2Panned
@@ -12793,12 +12793,12 @@ HandlePushingBonkingSnaps_Vertical:
 .check_diagonal_direction
 |07BDFD| LDA.b $6A
 |07BDFF| CMP.b #$01
-|07BE01| BNE .not_diagonal_facing_vetically
+|07BE01| BNE .not_diagonal_facing_vertically
 
 .diagonal_facing_horizontally
 |07BE03| BRL RestartPushingTimer_Vertical
 
-.not_diagonal_facing_vetically
+.not_diagonal_facing_vertically
 |07BE06| JSR AddInLinksYVelocityFalling
 
 |07BE09| LDA.b $6A
@@ -13047,7 +13047,7 @@ TestWaterEntryVertical:
 |07BF23| STZ.w $0376
 |07BF26| STZ.b $5E
 
-|07BF28| JSL ResetSwimmingState
+|07BF28| JSL HaltAcceleration
 
 |07BF2C| LDA.w $0351
 |07BF2F| CMP.b #$01
@@ -13960,7 +13960,7 @@ FindValidLandingTile_North:
 |07C3AE| LDA.b $26
 |07C3B0| STA.w $0340
 
-|07C3B3| JSL ResetSwimmingState
+|07C3B3| JSL HaltAcceleration
 
 |07C3B7| STZ.w $0376
 |07C3BA| STZ.b $5E
@@ -14554,7 +14554,7 @@ CheckForWaterTiles_Horizontal:
 
 |07C6D1| STZ.b $5E
 
-|07C6D3| JSL ResetSwimmingState
+|07C6D3| JSL HaltAcceleration
 
 ;===================================================================================================
 
@@ -15092,7 +15092,7 @@ TestWaterEntry_Horizontal:
 |07C955| LDA.b $26
 |07C957| STA.w $0340
 
-|07C95A| JSL ResetSwimmingState
+|07C95A| JSL HaltAcceleration
 
 |07C95E| STZ.w $0376
 |07C961| STZ.b $5E
@@ -16863,7 +16863,7 @@ TileDetect_MainHandler:
 |07D291| LDA.b $26
 |07D293| STA.w $0340
 
-|07D296| JSL ResetSwimmingState
+|07D296| JSL HaltAcceleration
 |07D29A| BRL .finish_up
 
 ;---------------------------------------------------------------------------------------------------
@@ -16880,7 +16880,7 @@ TileDetect_MainHandler:
 |07D2AB| STA.b $26
 
 .not_on_ice_yet
-|07D2AD| JSL ResetSwimmingState
+|07D2AD| JSL HaltAcceleration
 
 .swimming
 |07D2B1| STZ.w $034A
@@ -19849,8 +19849,8 @@ HandleLinkRecoiling:
 SubVelocityValues:
 |07E227| db $18 ; 0x00 - walking on ground
 |07E228| db $10 ; 0x01 - walking diagonally
-|07E229| db $0A ; 0x02 - walking on stairs
-|07E22A| db $18 ; 0x03 - walking on stairs diagonally, but it's impossible to reach
+|07E229| db $0A ; 0x02 - walking on stairs / dashing on stairs
+|07E22A| db $18 ; 0x03 - dashing on stairs diagonally
 |07E22B| db $10 ; 0x04 - soft slipping
 |07E22C| db $08 ; 0x05 - soft slipping diagonally
 |07E22D| db $08 ; 0x06 - entering underworld/hard slipping
@@ -20052,14 +20052,14 @@ HandleLinkVelocity:
 
 |07E307| LDA.b $11
 |07E309| CMP.b #$08
-|07E30B| BEQ .overworld
+|07E30B| BEQ .auto_stairs
 
 |07E30D| CMP.b #$10
-|07E30F| BEQ .overworld
+|07E30F| BEQ .auto_stairs
 
 |07E311| LDX.b #$02
 
-.overworld
+.auto_stairs
 |07E313| LDA.b $67
 |07E315| AND.b #$00
 |07E317| BEQ .never_fails
@@ -20144,7 +20144,7 @@ HandleLinkVelocity:
 
 ;===================================================================================================
 
-#FindArbitraryLandingSpot:
+#FinalizeMovement:
 |07E370| PHB
 |07E371| PHK
 |07E372| PLB
@@ -23046,7 +23046,7 @@ InitializeLink:
 |07F168| STZ.w $0309
 |07F16B| STZ.w $0376
 
-|07F16E| JSL ResetSwimmingState
+|07F16E| JSL HaltAcceleration
 
 |07F172| LDA.b $50
 |07F174| AND.b #$FE
@@ -23088,7 +23088,7 @@ ResetLinkProperties_A:
 |07F1A7| STZ.w $031F
 |07F1AA| STZ.w $034A
 
-|07F1AD| JSL ResetSwimmingState
+|07F1AD| JSL HaltAcceleration
 
 |07F1B1| STZ.w $02E1
 |07F1B4| STZ.w $031F
@@ -23355,7 +23355,7 @@ HandleLinkOnSpiralStairs:
 ;---------------------------------------------------------------------------------------------------
 
 .continue_a
-|07F310| JSL FindArbitraryLandingSpot
+|07F310| JSL FinalizeMovement
 |07F314| JSL HandleLinkAnimation_StartWithDash
 
 |07F318| LDA.w $0371
@@ -23520,7 +23520,7 @@ FindSpiralStairsLandingSpot:
 |07F3DA| STZ.b $28
 
 .dont_recoil
-|07F3DC| JSL FindArbitraryLandingSpot
+|07F3DC| JSL FinalizeMovement
 |07F3E0| JSL HandleLinkAnimation_StartWithDash
 
 |07F3E4| LDA.b $22
@@ -23591,7 +23591,7 @@ UNREACHABLE_07F3FD:
 .set_recoil
 |07F423| STY.b $27
 
-|07F425| JSL FindArbitraryLandingSpot
+|07F425| JSL FinalizeMovement
 |07F429| JSL HandleLinkAnimation_StartWithDash
 
 |07F42D| PLB

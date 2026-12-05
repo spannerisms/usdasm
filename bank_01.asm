@@ -640,8 +640,8 @@ DrawObjects:
 |0184D4| dw RoomDraw_AutoStairsNorthMergedLayer                         ; 132
 |0184D6| dw RoomDraw_AutoStairsNorthWater                               ; 133
 |0184D8| dw RoomDraw_Rightwards2x2                                      ; 134
-|0184DA| dw RoomDraw_WaterLadderNorth                                   ; 135
-|0184DC| dw RoomDraw_WaterLadderSouth                                   ; 136
+|0184DA| dw RoomDraw_WaterLadderNorth_TagCheck                          ; 135
+|0184DC| dw RoomDraw_WaterLadderNorth                                   ; 136
 |0184DE| dw RoomDraw_DamFloodGate                                       ; 137
 |0184E0| dw RoomDraw_SpiralStairsGoingUpUpper                           ; 138
 |0184E2| dw RoomDraw_SpiralStairsGoingDownUpper                         ; 139
@@ -4040,7 +4040,7 @@ RoomDraw_WaterOverlayA8x8_1to16:
 
 ;===================================================================================================
 
-#RoomTag_WaterOff_AdjustWater:
+#DrawFloorDrain:
 |0195A0| LDY.w #RoomDrawObjectData.obj1438
 
 |0195A3| LDA.w #$0004
@@ -5141,7 +5141,7 @@ UNREACHABLE_019B18:
 
 ;===================================================================================================
 
-RoomDraw_WaterLadderNorth:
+RoomDraw_WaterLadderNorth_TagCheck:
 |019B1E| LDA.b $AF
 |019B20| AND.w #$00FF
 |019B23| CMP.w #$001B
@@ -5155,7 +5155,7 @@ RoomDraw_WaterLadderNorth:
 |019B30| AND.w #$0100
 |019B33| BNE .continue
 
-|019B35| JMP.w RoomDraw_WaterLadderSouth
+|019B35| JMP.w RoomDraw_WaterLadderNorth
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -6603,7 +6603,7 @@ RoomDraw_AutoStairsSouthWater:
 
 ;===================================================================================================
 
-RoomDraw_WaterLadderSouth:
+RoomDraw_WaterLadderNorth:
 |01A3AE| LDX.w $0446
 
 |01A3B1| TYA
@@ -12097,11 +12097,11 @@ ChangeDoorToSwitch:
 
 |01C1CC| LDA.w $04B0
 |01C1CF| ASL A
-|01C1D0| BCC .draw_5
+|01C1D0| BCC .draw_4
 
 |01C1D2| INY
 
-.draw_5
+.draw_4
 |01C1D3| LDA.w $0402
 |01C1D6| AND.w #$1000
 |01C1D9| BEQ .next_b
@@ -13981,8 +13981,8 @@ RoomTag_WaterOff:
 
 |01CAF9| LDX.b $08
 
-|01CAFB| JSR RoomTag_WaterOff_AdjustWater
-|01CAFE| JSR RoomTag_WaterOff_AdjustOverlay
+|01CAFB| JSR DrawFloorDrain
+|01CAFE| JSR ForceFreshTilemapDMA
 
 |01CB01| LDY.b $0C
 
@@ -20204,7 +20204,7 @@ OpenBigChest:
 |01ED39| LDA.b $0C
 |01ED3B| PHA
 
-|01ED3C| JSR RoomTag_WaterOff_AdjustOverlay
+|01ED3C| JSR ForceFreshTilemapDMA
 
 |01ED3F| LDY.b $0C
 
@@ -21776,7 +21776,7 @@ MakeNearbyWallsHighPriority_Entering:
 
 ;---------------------------------------------------------------------------------------------------
 
-|01F575| JSR RoomTag_WaterOff_AdjustOverlay
+|01F575| JSR ForceFreshTilemapDMA
 
 |01F578| PLA
 |01F579| CLC
@@ -21826,7 +21826,7 @@ MakeNearbyWallsLowPriority:
 
 ;---------------------------------------------------------------------------------------------------
 
-|01F5C1| JSR RoomTag_WaterOff_AdjustOverlay
+|01F5C1| JSR ForceFreshTilemapDMA
 
 |01F5C4| PLA
 |01F5C5| CLC
@@ -22127,7 +22127,7 @@ AdjustTorchLightingChange:
 
 ;===================================================================================================
 
-RoomTag_WaterOff_AdjustOverlay:
+ForceFreshTilemapDMA:
 |01F762| STZ.b $0C
 
 ;===================================================================================================

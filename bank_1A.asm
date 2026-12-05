@@ -167,7 +167,7 @@ BatCrash:
 |1AF5D9| JSR SpriteDraw_BatCrash
 |1AF5DC| JSR CheckIfActive_bank1A
 |1AF5DF| JSL MoveSpriteXY_bank1D_long
-|1AF5E3| JSR BatCrash_DrawHardcodedGarbage
+|1AF5E3| JSR BatCrash_DrawHardcodedGarbageMask
 
 |1AF5E6| STZ.w $011C
 |1AF5E9| STZ.w $011D
@@ -408,7 +408,7 @@ SpawnBatCrashCutscene:
 
 ;===================================================================================================
 
-pool BatCrash_DrawHardcodedGarbage
+pool BatCrash_DrawHardcodedGarbageMask
 
 .data
 |1AF730| db $68, $97, $57, $01
@@ -424,7 +424,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-BatCrash_DrawHardcodedGarbage:
+BatCrash_DrawHardcodedGarbageMask:
 |1AF750| REP #$20
 
 |1AF752| LDY.b #$20
@@ -984,7 +984,7 @@ SpriteDraw_Cukeman:
 
 ;===================================================================================================
 
-RunningBoy_SpawnDustGarnish:
+RunningMan_SpawnDustGarnish:
 |1AFB2C| INC.w $0CBA,X
 
 |1AFB2F| LDA.w $0CBA,X

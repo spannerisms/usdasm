@@ -4,7 +4,7 @@ org $1D8000
 
 ;===================================================================================================
 
-Shakeyshake:
+ShakeShakeShake:
 .low
 |1D8000| db  1, -1
 
@@ -699,7 +699,7 @@ FloppingFish_Flop:
 |1D839B| BEQ .skip_shake
 
 |1D839D| CLC
-|1D839E| ADC.w Shakeyshake.low,Y
+|1D839E| ADC.w ShakeShakeShake.low,Y
 |1D83A1| STA.w $0D90,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -931,7 +931,7 @@ ChimneySmoke:
 
 |1D856E| LDA.w $0D50,X
 |1D8571| CLC
-|1D8572| ADC.w Shakeyshake.low,Y
+|1D8572| ADC.w ShakeShakeShake.low,Y
 |1D8575| STA.w $0D50,X
 
 |1D8578| CMP.w .speed_target,Y
@@ -1522,7 +1522,7 @@ GanonBat:
 
 |1D8940| LDA.w $0D40,X
 |1D8943| CLC
-|1D8944| ADC.w Shakeyshake.low,Y
+|1D8944| ADC.w ShakeShakeShake.low,Y
 |1D8947| STA.w $0D40,X
 
 |1D894A| CMP.w .max_speed_y,Y
@@ -1537,7 +1537,7 @@ GanonBat:
 
 |1D8958| LDA.w $0D50,X
 |1D895B| CLC
-|1D895C| ADC.w Shakeyshake.low,Y
+|1D895C| ADC.w ShakeShakeShake.low,Y
 |1D895F| STA.w $0D50,X
 
 |1D8962| BNE .no_sfx
@@ -2741,10 +2741,10 @@ Ganon_Phase4_Stunned:
 
 pool Ganon_Phase4_Attack
 
-.draw_aaa
+.draw_jump
 |1D8FB8| db $06, $0E
 
-.draw_bbb
+.draw_stomp
 |1D8FBA| db $07, $0A
 
 endpool
@@ -2754,7 +2754,7 @@ endpool
 Ganon_Phase4_Attack:
 |1D8FBC| LDY.w $0DE0,X
 
-|1D8FBF| LDA.w .draw_aaa,Y
+|1D8FBF| LDA.w .draw_jump,Y
 |1D8FC2| STA.w $0DC0,X
 
 |1D8FC5| LDA.w $0DF0,X
@@ -2782,7 +2782,7 @@ Ganon_Phase4_Attack:
 
 |1D8FDB| LDY.w $0DE0,X
 
-|1D8FDE| LDA.w .draw_bbb,Y
+|1D8FDE| LDA.w .draw_stomp,Y
 |1D8FE1| STA.w $0DC0,X
 
 .greater_than_52
@@ -2936,10 +2936,10 @@ Ganon_Phase3_DropTiles:
 |1D9087| AND.b #$01
 |1D9089| TAY
 
-|1D908A| LDA.w Shakeyshake.low,Y
+|1D908A| LDA.w ShakeShakeShake.low,Y
 |1D908D| STA.w $011C
 
-|1D9090| LDA.w Shakeyshake.high,Y
+|1D9090| LDA.w ShakeShakeShake.high,Y
 |1D9093| STA.w $011D
 
 |1D9096| LDA.b #$01
@@ -4729,14 +4729,14 @@ Swamola_Emerge:
 Swamola_Ascend:
 |1D9D67| LDA.w $0E80,X
 |1D9D6A| AND.b #$03
-|1D9D6C| BNE .dont_accel
+|1D9D6C| BNE .dont_advance
 
 |1D9D6E| INC.w $0F80,X
-|1D9D71| BNE .dont_accel
+|1D9D71| BNE .dont_advance
 
 |1D9D73| INC.w $0D80,X
 
-.dont_accel
+.dont_advance
 |1D9D76| LDA.w $0E80,X
 |1D9D79| AND.b #$03
 |1D9D7B| BNE .exit
@@ -5474,7 +5474,7 @@ Blind_Head:
 |1DA1A5| BEQ .dont_accelerate_x
 
 |1DA1A7| CLC
-|1DA1A8| ADC.w Shakeyshake.low,Y
+|1DA1A8| ADC.w ShakeShakeShake.low,Y
 |1DA1AB| STA.w $0D50,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -5501,7 +5501,7 @@ Blind_Head:
 |1DA1CE| BEQ .dont_accelerate_y
 
 |1DA1D0| CLC
-|1DA1D1| ADC.w Shakeyshake.low,Y
+|1DA1D1| ADC.w ShakeShakeShake.low,Y
 |1DA1D4| STA.w $0D40,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -6260,7 +6260,7 @@ Blind_Shimmy:
 
 |1DA5B0| LDA.w $0D40,X
 |1DA5B3| CLC
-|1DA5B4| ADC.w Shakeyshake.low,Y
+|1DA5B4| ADC.w ShakeShakeShake.low,Y
 |1DA5B7| STA.w $0D40,X
 
 |1DA5BA| CMP.w .speed_limit_y,Y
@@ -6278,7 +6278,7 @@ Blind_Shimmy:
 |1DA5CE| BEQ .at_max_x_speed
 
 |1DA5D0| CLC
-|1DA5D1| ADC.w Shakeyshake.low,Y
+|1DA5D1| ADC.w ShakeShakeShake.low,Y
 |1DA5D4| STA.w $0D50,X
 
 .at_max_x_speed
@@ -8296,7 +8296,7 @@ Trinexx_WagTail:
 
 |1DB3CA| LDA.w $0B0A
 |1DB3CD| CLC
-|1DB3CE| ADC.w Shakeyshake.low,Y
+|1DB3CE| ADC.w ShakeShakeShake.low,Y
 |1DB3D1| STA.w $0B0A
 
 |1DB3D4| CMP.w .limits,Y
@@ -9949,7 +9949,7 @@ TrinexxBreath:
 |1DBD53| BEQ .no_shake
 
 |1DBD55| CLC
-|1DBD56| ADC.w Shakeyshake.low,Y
+|1DBD56| ADC.w ShakeShakeShake.low,Y
 |1DBD59| STA.w $0D50,X
 
 .no_shake
@@ -10260,8 +10260,8 @@ Sprite_CA_ChainChomp:
 |1DBF00| JSL JumpTableLocal
 |1DBF04| dw ChainChomp_Idle
 |1DBF06| dw ChainChomp_Meander
-|1DBF08| dw ChainChomp_InvertLunge
-|1DBF0A| dw ChainChomp_Lunge
+|1DBF08| dw ChainChomp_Lunge
+|1DBF0A| dw ChainChomp_HoldLunge
 
 ;===================================================================================================
 
@@ -10287,7 +10287,7 @@ ChainChomp_Idle:
 
 |1DBF34| LDA.w $0E80,X
 |1DBF37| CMP.b #$04
-|1DBF39| BNE .choose_from_more
+|1DBF39| BNE .lunge
 
 |1DBF3B| STZ.w $0E80,X
 
@@ -10323,7 +10323,7 @@ ChainChomp_Idle:
 
 ;---------------------------------------------------------------------------------------------------
 
-.choose_from_more
+.lunge
 |1DBF6F| JSL GetRandomNumber
 |1DBF73| AND.b #$1F
 |1DBF75| ADC.b #$10
@@ -10413,7 +10413,7 @@ ChainChomp_Meander:
 
 ;===================================================================================================
 
-ChainChomp_InvertLunge:
+ChainChomp_Lunge:
 |1DBFE5| LDA.w $0EC0,X
 |1DBFE8| BNE .stay_true
 
@@ -10440,7 +10440,7 @@ ChainChomp_InvertLunge:
 
 ;---------------------------------------------------------------------------------------------------
 
-#ChainChomp_Lunge:
+#ChainChomp_HoldLunge:
 |1DC00C| LDA.w $0E00,X
 |1DC00F| BNE .handle_chain
 
@@ -11950,6 +11950,7 @@ PoeInGrave:
 |1DC805| STA.w $0E20,X
 
 |1DC808| JSL LoadSpriteProperties
+
 |1DC80C| INC.w $0E90,X
 
 |1DC80F| LDA.w $0D10,X
@@ -13999,7 +14000,7 @@ CutsceneAgahnim_DrawAgahnim:
 |1DD483| JSR TabulatedSpriteDraw_bank1D
 
 |1DD486| LDA.b #$12
-|1DD488| JSL DrawSpriteShadow_custom_long
+|1DD488| JSL DrawSpriteShadow_custom_height_long
 
 .exit
 |1DD48C| RTS
@@ -15883,7 +15884,7 @@ Sprite_C0_Catfish:
 
 ;===================================================================================================
 
-QuakeMedallion:
+TossedFishItem:
 |1DDF54| LDA.w $0F70,X
 |1DDF57| BNE .airborne
 
@@ -15910,12 +15911,12 @@ QuakeMedallion:
 
 .airborne
 |1DDF76| LDA.w $0EE0,X
-|1DDF79| BEQ .keep_oam_allotment
+|1DDF79| BEQ .keep_oam_allocation
 
 |1DDF7B| LDA.b #$08
 |1DDF7D| JSL AllocateOAMInRegionC
 
-.keep_oam_allotment
+.keep_oam_allocation
 |1DDF81| JSL SpriteDraw_SingleLarge_long
 |1DDF85| JSR CheckIfActive_bank1D
 |1DDF88| JSR MoveSpriteXYZ_bank1D
@@ -16087,10 +16088,10 @@ Catfish_TheRumbling:
 |1DE067| AND.b #$01
 |1DE069| TAY
 
-|1DE06A| LDA.w Shakeyshake.low,Y
+|1DE06A| LDA.w ShakeShakeShake.low,Y
 |1DE06D| STA.w $011A
 
-|1DE070| LDA.w Shakeyshake.high,Y
+|1DE070| LDA.w ShakeShakeShake.high,Y
 |1DE073| STA.w $011B
 
 |1DE076| LDA.b #$01
@@ -17668,10 +17669,10 @@ GetScreenCoordinates_bank1D:
 
 HandleScreenFlash:
 |1DE9B6| LDA.w $0FF9
-|1DE9B9| BEQ .noflash
+|1DE9B9| BEQ .no_flash
 
 |1DE9BB| LDY.b $11
-|1DE9BD| BNE .noflash
+|1DE9BD| BNE .no_flash
 
 |1DE9BF| DEC.w $0FF9
 |1DE9C2| BNE .do_filter
@@ -17697,7 +17698,7 @@ HandleScreenFlash:
 .done
 |1DE9D7| INC.b $15
 
-.noflash
+.no_flash
 |1DE9D9| RTL
 
 ;===================================================================================================
@@ -18483,7 +18484,7 @@ ArmosCoordinator_DisableCoercion:
 
 ;===================================================================================================
 
-Sprite_70_KingHelmasaurFireball:
+Sprite_70_HelmasaurKingFireball:
 |1DEDD6| PHB
 |1DEDD7| PHK
 |1DEDD8| PLB
@@ -18872,10 +18873,10 @@ RedArmosCrusher:
 |1DEF8E| AND.b #$01
 |1DEF90| TAY
 
-|1DEF91| LDA.w Shakeyshake.low,Y
+|1DEF91| LDA.w ShakeShakeShake.low,Y
 |1DEF94| STA.w $011C
 
-|1DEF97| LDA.w Shakeyshake.high,Y
+|1DEF97| LDA.w ShakeShakeShake.high,Y
 |1DEF9A| STA.w $011D
 
 .no_shake
@@ -20538,7 +20539,7 @@ TalkingTree_ChooseTalkingPoint:
 
 .screen_id
 |1DFA2F| db $58 ; OW 58 - Village of Outcasts
-|1DFA30| db $5D ; OW 5D - Dark Hylia River Peninsula
+|1DFA30| db $5D ; OW 5D - Dark Hylia River Broken Bridge
 |1DFA31| db $72 ; OW 72 - Stumpy Grove Entrance
 |1DFA32| db $6B ; OW 6B - West of Bomb Shop
 
@@ -20726,7 +20727,7 @@ TalkingTree_Eye:
 
 |1DFB52| LDA.w $0DE0,X
 |1DFB55| CLC
-|1DFB56| ADC.w Shakeyshake.low,Y
+|1DFB56| ADC.w ShakeShakeShake.low,Y
 |1DFB59| STA.w $0DE0,X
 
 ;---------------------------------------------------------------------------------------------------

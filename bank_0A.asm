@@ -559,7 +559,7 @@ WorldMap_FadeOut:
 
 |0ABA04| LDA.l $7EF3C5
 |0ABA08| CMP.b #$02
-|0ABA0A| BCS .zelda_rescured
+|0ABA0A| BCS .zelda_rescued
 
 |0ABA0C| LDA.b #$80
 |0ABA0E| STA.b $99
@@ -567,7 +567,7 @@ WorldMap_FadeOut:
 |0ABA10| LDA.b #$61
 |0ABA12| STA.b $9A
 
-.zelda_rescured
+.zelda_rescued
 |0ABA14| LDA.b #$10 ; SFX3.10
 |0ABA16| STA.w $012F
 
@@ -679,7 +679,7 @@ WorldMap_LoadSpriteGFX:
 |0ABA9A| LDA.b #$10
 |0ABA9C| STA.w $0AAA
 
-|0ABA9F| JSL LoadChrHalfSlot
+|0ABA9F| JSL SwapSpriteSheet1
 
 |0ABAA3| STZ.w $0AAA
 
@@ -6379,7 +6379,7 @@ pool DungeonMap_DrawLocationMarker
 |0AEB96| db $0C, $0C
 |0AEB98| db $08, $0A
 
-.unsued
+.unused
 |0AEB9A| dw $0000, $0060, $00C0, $0120
 |0AEBA2| dw $0180, $01E0, $0240
 
